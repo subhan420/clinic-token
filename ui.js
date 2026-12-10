@@ -6,8 +6,8 @@ const callNextButton = document.getElementById("call-next");
 const message = document.getElementById("message");
 const tokenList = document.getElementById("token-list");
 
-function isAllowedPakistaniMobile(phone) {
-  return /^(?:03\d{9}|\+[1-9]\d{7,14})$/.test(phone.trim());
+function isAllowedPhoneNumber(phone) {
+  return /^(?:03\d{9}|\+(?!92)[1-9]\d{7,14})$/.test(phone.trim());
 }
 
 function isTokenList(value) {
@@ -90,8 +90,8 @@ bookingForm.addEventListener("submit", event => {
   const formData = new FormData(bookingForm);
   const name = String(formData.get("name") || "");
   const phone = String(formData.get("phone") || "").trim();
-  if (!isAllowedPakistaniMobile(phone)) {
-    showMessage("Enter a Pakistani local number as 03XXXXXXXXX or an international number in + country-code format.", "error");
+  if (!isAllowedPhoneNumber(phone)) {
+    showMessage("Enter a Pakistani number as 03XXXXXXXXX. Other international numbers must use + country-code format; Pakistani +92 numbers are not accepted.", "error");
     return;
   }
   const result = performAction(
@@ -120,3 +120,4 @@ callNextButton.addEventListener("click", () => {
 
 renderTokens();
 if (loadWarning) showMessage(loadWarning, "error");
+
