@@ -1,8 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 18px; color: #17212b; }
+    h1, h2 { line-height: 1.2; }
+    section { margin: 24px 0; padding: 18px; border: 1px solid #cbd5df; border-radius: 10px; }
+    label { display: block; margin: 10px 0 4px; }
+    input, button { font: inherit; padding: 8px 10px; }
+    input { max-width: 100%; box-sizing: border-box; }
+    button { cursor: pointer; margin-top: 12px; }
+    #message { min-height: 1.5em; font-weight: 600; }
+    #message[data-kind="error"] { color: #a12622; }
+    #message[data-kind="success"] { color: #176b3a; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; border-bottom: 1px solid #d9e0e7; padding: 9px 7px; }
+    .empty { color: #52606d; }
+  </style>
+</head>
 <body>
   <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <p>Book a patient, cancel a waiting token, or call the next patient.</p>
+
+  <section aria-labelledby="book-heading">
+    <h2 id="book-heading">Book a token</h2>
+    <form id="booking-form">
+      <label for="patient-name">Patient name</label>
+      <input id="patient-name" name="name" type="text" autocomplete="name" required>
+      <label for="patient-phone">Phone number</label>
+      <input id="patient-phone" name="phone" type="tel" autocomplete="tel" required>
+      <br><button type="submit">Book token</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="actions-heading">
+    <h2 id="actions-heading">Patient queue</h2>
+    <button id="call-next" type="button">Call next patient</button>
+    <form id="cancel-form">
+      <label for="cancel-token">Token number to cancel</label>
+      <input id="cancel-token" name="token" type="number" min="1" step="1" required>
+      <button type="submit">Cancel token</button>
+    </form>
+  </section>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="tokens-heading">
+    <h2 id="tokens-heading">All tokens</h2>
+    <div id="token-list"></div>
+  </section>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

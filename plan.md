@@ -2,7 +2,7 @@
 
 ## Files
 - `index.html`: page structure for booking, cancellation, calling the next patient, messages, and the token list.
-- `ui.js`: connect page controls to the logic, render tokens and messages, and load/save token data with localStorage.
+- `ui.js`: connect page controls to the logic, validate submitted phone numbers as Pakistani local `03XXXXXXXXX` or international E.164 format (`+` and 8 to 15 digits), render tokens and messages, and load/save token data with localStorage.
 - `logic.js`: implement the clinic rules only; it must not read or change the page or localStorage.
 - `tests.html`: provided browser page for running the logic tests.
 - `tests.js`: keep the provided T1–T8 tests unchanged and add project-specific tests after them.
@@ -20,9 +20,11 @@
 - `cancel(token)`: enforce R4; return `{ ok: true }` or `{ ok: false, error }`.
 - `callNext()`: enforce R5 and R6; return the called token or a clear refusal.
 - `getTokens()`: return the current token records for display.
-- `ui.js` event handlers: call logic functions, display clear success/error messages, refresh the visible list, and save updated tokens after successful changes to localStorage. Failed actions do not save or change state.
+- `ui.js` event handlers: accept Pakistani local mobile numbers in `03XXXXXXXXX` format or international E.164 numbers (`+` and 8 to 15 digits), call logic functions, display clear success/error messages, refresh the visible list, and save updated tokens after successful changes to localStorage. Failed actions do not save or change state.
 
 ## How we will test
 - Run the provided T1–T8 checks in `tests.html` against `logic.js`.
 - Add checks for missing name/phone, cancelling a missing or non-waiting token, calling from an empty waiting list after cancellations, the default limit of 20, persistence-compatible saved tokens, and actions that must not mutate state when refused.
 - Manually check that the page books, cancels, calls next in token order, displays statuses and messages, and restores data after refresh.
+
+

@@ -25,6 +25,7 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Before editing, state the current task and the files it affects; keep the change within that task.
+- After completing one task, report what changed and how it was checked, then stop for the project owner's review.
+- Keep the provided T1–T8 tests and `test-tool.js` unchanged; add tests only for agreed rules or edge cases.
+- If a requirement is unclear or conflicts with an existing rule, explain the conflict and ask before choosing behavior.

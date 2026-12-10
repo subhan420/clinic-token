@@ -11,7 +11,7 @@ Give a small clinic a simple page to issue patient token numbers and call patien
 - Keep the day's token data after the page is refreshed using localStorage.
 
 ## Rules
-- R1: A booking requires a non-empty name and phone number. New token numbers start at 1 and increase by 1; numbers are not reused during the day.
+- R1: A booking requires a non-empty name and a phone number in either Pakistani local mobile format `03XXXXXXXXX` or international format `+` followed by 8 to 15 digits, with the first digit after `+` from 1 to 9 (E.164 format). New token numbers start at 1 and increase by 1; numbers are not reused during the day.
 - R2: A phone number may have only one waiting token at a time. Once its token is called or cancelled, that phone number may book again.
 - R3: The daily limit is 20 patients. Cancelled tokens do not count toward the limit; called tokens do count. The limit may be supplied to the logic for testing, with 20 as the normal default.
 - R4: Only a waiting token can be cancelled. A cancelled token number is never reused.
@@ -20,7 +20,7 @@ Give a small clinic a simple page to issue patient token numbers and call patien
 - R7: Token data remains available after refreshing the page for this one-day version.
 
 ## Edge cases
-- Missing or whitespace-only name or phone: refuse booking with a clear message and make no changes.
+- Missing or whitespace-only name or phone, or a phone number outside the allowed formats: refuse booking with a clear message and make no changes.
 - A phone number already attached to a waiting token: refuse the duplicate booking and make no changes.
 - Booking when the daily limit has been reached: refuse with a clear message and make no changes.
 - Cancelling a missing token or a token that is not waiting: refuse with a clear message and make no changes.
@@ -36,3 +36,5 @@ Give a small clinic a simple page to issue patient token numbers and call patien
 
 ## Change log
 - Version 1: first version based on client-brief.md.
+
+
